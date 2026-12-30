@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Sayang! 🎉</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-grad-1: #fff5f7;
+      --bg-grad-2: #f0f9ff;
+      --bg-grad-3: #fef9c3;
+      --pink: #ff8fab;
+      --pink-dark: #fb6f92;
+      --mint: #80ed99;
+      --sky: #8ecae6;
+      --butter: #ffe066;
+      --lavender: #cdb4db;
+      --text: #4a4058;
+      --text-soft: #7b6f8a;
+      --card: rgba(255, 255, 255, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2), var(--bg-grad-3));
+      background-size: 200% 200%;
+      animation: bgShift 14s ease infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      padding-bottom: 84px;
+      overflow-x: hidden;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .app {
+      width: 100%;
+      max-width: 540px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .slide {
+      display: none;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      border-radius: 30px;
+      padding: 32px 26px;
+      box-shadow: 0 20px 50px rgba(251, 111, 146, 0.16), 0 8px 20px rgba(142, 202, 230, 0.14);
+      text-align: center;
+      animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    h1, h2 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--pink-dark);
+      line-height: 1.25;
+    }
+
+    h1 { font-size: 1.85rem; margin-bottom: 10px; }
+    h2 { font-size: 1.55rem; margin-bottom: 12px; }
+
+    p {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--text-soft);
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ffe5ec;
+      color: var(--pink-dark);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.4px;
+    }
+
+    /* Slide 1 - Lock */
+    .lock-icon {
+      font-size: 3.1rem;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: bounce 2.2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .code-input {
+      width: 100%;
+      max-width: 260px;
+      margin: 18px auto 10px;
+      display: block;
+      padding: 14px 18px;
+      border-radius: 18px;
+      border: 2.5px solid #ffd6e0;
+      background: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      text-align: center;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .code-input:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 4px rgba(255, 143, 171, 0.22);
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: #9e8fb0;
+      margin-bottom: 18px;
+    }
+
+    .error-msg {
+      color: #e63946;
+      font-size: 0.85rem;
+      font-weight: 700;
+      min-height: 22px;
+      margin-bottom: 6px;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      padding: 13px 26px;
+      border-radius: 999px;
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff8fab, #fb6f92);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(251, 111, 146, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(251, 111, 146, 0.42);
+    }
+
+    .btn-soft {
+      background: #f1eaf9;
+      color: var(--text);
+    }
+
+    .nav-btns {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    /* Dots indicator */
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(251, 111, 146, 0.25);
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: var(--pink-dark);
+    }
+
+    /* Slide 2 - Cake */
+    .cake-wrap {
+      font-size: 4.5rem;
+      margin: 12px 0 14px;
+      animation: bounce 2.5s ease-in-out infinite;
+    }
+
+    .sweet-note {
+      background: #fff9db;
+      border: 2px dashed #ffd43b;
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-top: 16px;
+      color: #6b5900;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Slide 3 - Letter */
+    .letter-paper {
+      text-align: left;
+      background-color: #fffdf9;
+      background-image: linear-gradient(to bottom, transparent 27px, #f3e8ee 28px);
+      background-size: 100% 28px;
+      border: 2px solid #f7dce6;
+      border-radius: 20px;
+      padding: 20px 22px;
+      max-height: 360px;
+      overflow-y: auto;
+      line-height: 28px;
+      font-size: 0.94rem;
+      color: var(--text);
+      margin-top: 10px;
+    }
+
+    .letter-paper p {
+      color: var(--text);
+      line-height: 28px;
+      margin-bottom: 14px;
+    }
+
+    .letter-paper .sign {
+      text-align: right;
+      font-weight: 700;
+      color: var(--pink-dark);
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+
+    /* Slide 4 - Golden Ticket */
+    .ticket {
+      position: relative;
+      background: linear-gradient(135deg, #fff3b0 0%, #ffd166 45%, #f4a261 100%);
+      border-radius: 22px;
+      padding: 26px 20px;
+      margin: 16px 0 18px;
+      color: #5c3a00;
+      box-shadow: 0 14px 32px rgba(244, 162, 97, 0.38);
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+    }
+
+    .ticket::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.55),
+        transparent
+      );
+      transform: rotate(25deg);
+      animation: shimmer 3.2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -60%; }
+      100% { left: 130%; }
+    }
+
+    .ticket::after,
+    .ticket-notch-right {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff9fb;
+      z-index: 2;
+    }
+
+    .ticket::after { left: -12px; }
+    .ticket-notch-right { right: -12px; }
+
+    .ticket-inner {
+      position: relative;
+      z-index: 1;
+      border: 2px dashed rgba(92, 58, 0, 0.45);
+      border-radius: 14px;
+      padding: 18px 14px;
+    }
+
+    .ticket-serial {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 1.8px;
+      opacity: 0.8;
+      margin-bottom: 6px;
+    }
+
+    .ticket-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      color: #4a2c00;
+      margin-bottom: 6px;
+    }
+
+    .ticket-sub {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #6b4200;
+    }
+
+    .stamp {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-12deg) scale(2);
+      border: 4px solid #d62828;
+      color: #d62828;
+      background: rgba(255, 255, 255, 0.88);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 1.5px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+      transition: all 0.45s cubic-bezier(0.22, 1.4, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    .ticket.claimed .stamp {
+      opacity: 1;
+      transform: translate(-50%, -50%) rotate(-12deg) scale(1);
+    }
+
+    .claim-box {
+      display: none;
+      background: #e6fcf5;
+      border: 2px solid #63e6be;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: #087f5b;
+      font-weight: 600;
+    }
+
+    .claim-box.show {
+      display: block;
+      animation: popIn 0.4s ease;
+    }
+
+    /* Floating music bar */
+    .music-bar {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 2px solid #ffd6e0;
+      border-radius: 999px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      z-index: 50;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+    }
+
+    .music-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--pink);
+      color: #fff;
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .upload-label {
+      cursor: pointer;
+      font-size: 0.78rem;
+      background: #f1eaf9;
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .upload-label input {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app">
+    <!-- SLIDE 1: PASSWORD -->
+    <section class="slide active" id="slide-1">
+      <div class="lock-icon">🔐</div>
+      <div class="badge">Slide 1 dari 4 • Gerbang Rahasia</div>
+      <h1>Halo Sayang!</h1>
+      <p>Sebelum buka hadiah kecil ini, masukkan dulu tanggal pertama kali kamu nge-dm aku di Instagram ya wkwk💌</p>
+
+      <input
+        type="text"
+        id="passcodeInput"
+        class="code-input"
+        placeholder="DDMMYYYY"
+        maxlength="10"
+        inputmode="numeric"
+      />
+      <div class="hint">Format: 8 angka (contoh: 01012026)</div>
+      <div class="error-msg" id="errorMsg"></div>
+
+      <button class="btn btn-primary" onclick="unlockGift()">Buka Hadiahku ✨</button>
+    </section>
+
+    <!-- SLIDE 2: UCAPAN SINGKAT -->
+    <section class="slide" id="slide-2">
+      <div class="badge">Slide 2 dari 4 • Hadiah Kecil</div>
+      <div class="cake-wrap">🎂</div>
+      <h1>Selamat Ulang Tahun!</h1>
+      <p>Sebuah hadiah kecil buat kamu yang selalu bikin hari-hariku terasa jauh lebih hangat dan penuh warna.</p>
+      <div class="sweet-note">
+        "Semoga semua doa baikmu tahun ini satu per satu jadi nyata, dan aku bisa terus ada di sampingmu buat ngerayain setiap langkahnya." 💛
+      </div>
+      <div class="nav-btns">
+        <button class="btn btn-primary" onclick="goToSlide(3)">Baca Suratnya 💌</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: SURAT ROMANTIS -->
+    <section class="slide" id="slide-3">
+      <div class="badge">Slide 3 dari 4 • Untuk Kamu</div>
+      <h2>Sebuah Surat Kecil</h2>
+      <div class="letter-paper">
+        <p>Selamat ulang tahun, sayangkuu! 🤍</p>
+
+        <p>Hari ini usia kamu bertambah satu tahun lagi. Di usia yang baru ini, aku berharap semoga segala hal baik selalu menyertai setiap langkahmu. Semoga apa pun yang sedang kamu usahakan dan perjuangkan sekarang bisa menemukan jalannya masing-masing. Semoga semua impian yang selama ini kamu simpan pelan-pelan bisa menjadi nyata. Aku berharap kamu selalu diberi kemudahan, kekuatan, dan kesempatan untuk sampai ke tempat yang selama ini kamu tuju.</p>
+
+        <p>Bentar lagi kayaknya kamu bakal mulai sibuk sama tugas akhir yaaa. Semangat untuk perjalanan barumu nanti. Semoga semuanya dilancarkan, dimudahkan dari awal sampai akhir, nggak banyak hal yang bikin kamu kesulitan, dan bisa selesai tepat waktu dengan hasil yang membanggakan. Aku harap di tengah banyaknya hal yang harus kamu hadapi nanti, kamu tetap punya alasan untuk bahagia dan nggak lupa menikmati setiap prosesnya.</p>
+
+        <p>Aku tahu perjalanan kamu untuk menggapai semua impian dan membangun masa depan masih panjang. Bakal ada banyak hal yang perlu kamu usahakan, banyak proses yang harus kamu lewati, dan mungkin ada saat-saat ketika semuanya terasa nggak mudah. Jadi, jangan pernah lupa untuk selalu melibatkan Allah dalam setiap langkahmu, yaa. Tetap jaga ibadahmu, tetap dekat sama Allah, dan jangan pernah lelah berdoa. Jangan sampai kesibukanmu mengejar banyak hal di dunia bikin kamu lupa sama Dia yang punya kuasa atas segala sesuatu. Karena sekeras apa pun kamu berusaha, akan selalu ada hal-hal yang berada di luar kemampuanmu. Semoga Allah senantiasa menuntun langkahmu dan mengantarkanmu pada masa depan yang selama ini kamu impikan.</p>
+
+        <p>Aku juga berharap kamu tumbuh menjadi manusia yang semakin baik, semakin hebat, dan tentunya sukses dengan jalan yang kamu pilih. Semoga kamu selalu punya alasan untuk bangga sama diri sendiri atas segala hal yang sudah berhasil kamu lewati. Jangan terlalu keras sama diri sendiri kalau suatu saat ada hal yang nggak berjalan sesuai rencana, yaa. Semua punya waktunya masing-masing.</p>
+
+        <p>Hmm, satu lagi, semoga kamu tetap sayang sama aku yaaa Hihihi. Semoga kita masih diberi banyak kesempatan untuk saling menemani, saling mengenal lebih jauh, dan tumbuh bersama. Aku berharap hari ini bukan jadi satu-satunya tahun aku bisa merayakan hari spesialmu. Semoga tahun depan, tahun-tahun berikutnya, dan seterusnya aku masih punya kesempatan untuk mengucapkan selamat ulang tahun kepadamu. Masih bisa melihat kamu terus bertumbuh, merayakan setiap pencapaianmu, dan menjadi saksi dari banyak hal baik yang berhasil kamu raih.</p>
+
+        <p>Terima kasih sudah hadir di hidupku. Terima kasih sudah menjadi bagian dari hari-hariku dan memberikan banyak warna dalam perjalanan yang sedang aku jalani. Aku mungkin nggak selalu bisa melakukan banyak hal untukmu, tapi aku harap kehadiranku bisa menjadi salah satu hal baik yang kamu temukan dalam hidupmu.</p>
+
+        <p>Sekali lagi, selamat bertambah usia, manusia favoritkuuw. Semoga hidup selalu memperlakukanmu dengan baik, sebaik kebaikan yang selama ini sudah kamu kasih ke aku. Semoga dunia nggak terlalu keras kepadamu, semoga banyak hal baik datang menghampirimu, dan semoga kamu selalu menemukan kebahagiaan, bahkan dari hal-hal sederhana sekalipun.</p>
+
+        <p>I'm so glad that you exist. Semoga aku masih punya banyak kesempatan untuk menyayangimu dan merayakan keberadaanmu di tahun-tahun berikutnya.</p>
+
+        <p class="sign">Dari aku, yang menyimpan banyak doa baik untukmu🤍</p>
+      </div>
+      <div class="nav-btns">
+        <button class="btn btn-soft" onclick="goToSlide(2)">← Kembali</button>
+        <button class="btn btn-primary" onclick="goToSlide(4)">Ambil Vouchernya 🎟️</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: GOLDEN TICKET -->
+    <section class="slide" id="slide-4">
+      <div class="badge">Slide 4 dari 4 • Hadiah Spesial</div>
+      <h2>Golden Ticket Spesial</h2>
+      <p>Satu voucher eksklusif yang cuma berlaku buat kamu seorang ✨</p>
+
+      <div class="ticket" id="goldenTicket">
+        <div class="ticket-notch-right"></div>
+        <div class="ticket-inner">
+          <div class="ticket-serial">NO. ∞-2026-LOVE</div>
+          <div class="ticket-title">Voucher Kebersamaan Selamanya</div>
+          <div class="ticket-sub">Berlaku seumur hidup • Tanpa syarat • Tidak bisa di-refund</div>
+        </div>
+        <div class="stamp">RESMI DIKLAIM ✨</div>
+      </div>
+
+      <button class="btn btn-primary" id="claimBtn" onclick="claimVoucher()">Klaim Sekarang 🎉</button>
+
+      <div class="claim-box" id="claimBox">
+        <div id="claimText">Yey, voucher resmi aktif! Nggak ada kata refund atau batal, harus terus bareng ya. Happy birthday, sayang! 🥰✨</div>
+        <div id="claimTime" style="margin-top:6px; font-size:0.8rem; opacity:0.85;"></div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-soft" onclick="goToSlide(3)">← Baca Lagi</button>
+        <button class="btn btn-soft" onclick="goToSlide(1)">↺ Ulang dari Awal</button>
+      </div>
+    </section>
+
+    <div class="dots" id="dots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+  </main>
+
+  <!-- Floating Music Player -->
+  <div class="music-bar">
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Play/Pause">▶</button>
+    <span id="musicLabel">Sampai Jadi Debu - Banda Neira</span>
+    <label class="upload-label" title="Ganti file MP3">
+      Ganti MP3
+      <input type="file" accept="audio/*" id="audioUpload" onchange="handleAudioUpload(event)" />
+    </label>
+  </div>
+
+  <!-- File lagu MP3 harus ditaruh satu folder dengan index.html -->
+  <audio id="bgMusic" src="sampai-jadi-debu.mp3" loop preload="auto"></audio>
+
+  <script>
+    const CORRECT_CODE = "09082026";
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    let isPlaying = false;
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedTime = localStorage.getItem("voucherClaimedAt");
+      if (savedTime) {
+        markAsClaimed(savedTime, false);
+      }
+
+      document.getElementById("passcodeInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") unlockGift();
+      });
+
+      // Coba putar otomatis saat halaman dibuka (jika browser mengizinkan)
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicBtn.textContent = "❚❚";
+      }).catch(() => {
+        // Jika diblokir browser, lagu akan langsung menyala saat tombol "Buka Hadiahku" diklik
+      });
+    });
+
+    function fireConfetti() {
+      if (typeof confetti !== "function") return;
+      confetti({
+        particleCount: 90,
+        spread: 75,
+        origin: { y: 0.6 },
+        colors: ["#ff8fab", "#ffd166", "#80ed99", "#8ecae6", "#cdb4db"]
+      });
+    }
+
+    function unlockGift() {
+      const raw = document.getElementById("passcodeInput").value.trim();
+      const cleaned = raw.replace(/\D/g, "");
+      const errorMsg = document.getElementById("errorMsg");
+
+      if (cleaned === CORRECT_CODE) {
+        errorMsg.textContent = "";
+        goToSlide(2);
+        fireConfetti();
+        startMusic();
+      } else {
+        errorMsg.textContent = "Hmm, kayaknya tanggalnya masih belum tepat nih 🥺";
+      }
+    }
+
+    function goToSlide(num) {
+      document.querySelectorAll(".slide").forEach((s) => s.classList.remove("active"));
+      document.getElementById("slide-" + num).classList.add("active");
+
+      const dots = document.querySelectorAll(".dot");
+      dots.forEach((d, idx) => {
+        d.classList.toggle("active", idx === num - 1);
+      });
+    }
+
+    function claimVoucher() {
+      const now = new Date();
+      const formatted = now.toLocaleString("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      localStorage.setItem("voucherClaimedAt", formatted);
+      markAsClaimed(formatted, true);
+    }
+
+    function markAsClaimed(timeStr, celebrate) {
+      document.getElementById("goldenTicket").classList.add("claimed");
+      const btn = document.getElementById("claimBtn");
+      btn.textContent = "Sudah Diklaim ✓";
+      btn.disabled = true;
+      btn.style.opacity = "0.7";
+
+      document.getElementById("claimTime").textContent = "Diklaim pada: " + timeStr;
+      document.getElementById("claimBox").classList.add("show");
+
+      if (celebrate) fireConfetti();
+    }
+
+    function startMusic() {
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicBtn.textContent = "❚❚";
+      }).catch(() => {});
+    }
+
+    function stopMusic() {
+      bgMusic.pause();
+      isPlaying = false;
+      musicBtn.textContent = "▶";
+    }
+
+    function toggleMusic() {
+      if (isPlaying) stopMusic();
+      else startMusic();
+    }
+
+    function handleAudioUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      bgMusic.src = URL.createObjectURL(file);
+      document.getElementById("musicLabel").textContent = file.name.slice(0, 18);
+      startMusic();
+    }
+  </script>
+</body>
+</html>
